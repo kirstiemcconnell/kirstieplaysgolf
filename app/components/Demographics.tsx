@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
+import { followersK } from "../followers";
 
 type Segment = { label: string; value: number; color: string };
 type Bar = { label: string; value: number };
@@ -17,7 +18,7 @@ type Audience = {
 
 const followers: Audience = {
   title: "Followers",
-  total: "12.3k",
+  total: followersK,
   totalLabel: "total followers",
   gender: [
     { label: "Women", value: 40.5, color: "var(--blush)" },

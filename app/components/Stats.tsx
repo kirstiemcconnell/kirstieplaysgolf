@@ -2,6 +2,7 @@
 
 import Reveal from "./Reveal";
 import StatCounter from "./StatCounter";
+import { followers } from "../followers";
 
 // Drops a trailing ".0" so 12000 shows as "12k" and 10300 as "10.3k"
 const kFormat = (n: number) => `${parseFloat((n / 1000).toFixed(1))}k`;
@@ -11,7 +12,8 @@ const kFormatWhole = (n: number) => `${(n / 1000).toFixed(0)}k`;
 // Engagement rate is stored ×100 so the integer counter can animate two decimals.
 const pctFormat2dp = (n: number) => `${(n / 100).toFixed(2)}%`;
 
-// Followers auto-updated via Cowork scheduled task (Instagram API), currently paused.
+// Followers come from public/instagram-stats.json (see app/followers.ts),
+// refreshed automatically by a scheduled task via the Instagram API.
 // All other figures manually maintained. Update from Instagram Insights.
 // Average 30-day views kept at a round 1M (usually over a million).
 // Views multiple = 1,000,000 / 12,344 = ~81×
@@ -21,7 +23,7 @@ const pctFormat2dp = (n: number) => `${(n / 100).toFixed(2)}%`;
 const stats = [
   {
     label: "Followers",
-    value: 12344,
+    value: followers,
     format: kFormat,
     sub: "↑ +28.0% this month",
   },
