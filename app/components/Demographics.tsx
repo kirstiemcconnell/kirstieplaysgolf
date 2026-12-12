@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
-import { followersK } from "../followers";
+import audience from "../../public/instagram-audience.json";
+import { followers as followerCount, followersK } from "../followers";
 
 type Segment = { label: string; value: number; color: string };
 type Bar = { label: string; value: number };
@@ -16,28 +17,54 @@ type Audience = {
   location: Bar[];
 };
 
+// Raw follower counts from Instagram Insights (follower_demographics, this month),
+// saved to public/instagram-audience.json by the daily scheduled task.
+// Percentages are worked out here so the JSON only ever holds API numbers.
+const pct = (n: number, total: number) =>
+  total > 0 ? Math.round((n / total) * 1000) / 10 : 0;
+const sum = (o: Record<string, number>, keys?: string[]) =>
+  (keys ?? Object.keys(o)).reduce((s, k) => s + (o[k] ?? 0), 0);
+
+const genderCounts = audience.gender as Record<string, number>;
+const ageCounts = audience.age as Record<string, number>;
+const countryCounts = audience.country as Record<string, number>;
+
+// Gender split is out of followers with a known gender (Instagram's "U" excluded).
+const women = pct(genderCounts.F ?? 0, sum(genderCounts, ["F", "M"]));
+const ageTotal = sum(ageCounts);
+
+const shortNames: Record<string, string> = {
+  US: "US",
+  GB: "UK",
+  AU: "Australia",
+  CA: "Canada",
+  NZ: "NZ",
+};
+const regionName = (code: string) =>
+  shortNames[code] ??
+  new Intl.DisplayNames(["en"], { type: "region" }).of(code) ??
+  code;
+
 const followers: Audience = {
   title: "Followers",
   total: followersK,
   totalLabel: "total followers",
   gender: [
-    { label: "Women", value: 40.5, color: "var(--blush)" },
-    { label: "Men", value: 59.5, color: "var(--forest)" },
+    { label: "Women", value: women, color: "var(--blush)" },
+    { label: "Men", value: Math.round((100 - women) * 10) / 10, color: "var(--forest)" },
   ],
   age: [
-    { label: "13-24", value: 2.7 },
-    { label: "25-34", value: 20.7 },
-    { label: "35-44", value: 30.2 },
-    { label: "45-54", value: 23.1 },
-    { label: "55+", value: 23.3 },
+    { label: "13-24", value: pct(sum(ageCounts, ["13-17", "18-24"]), ageTotal) },
+    { label: "25-34", value: pct(sum(ageCounts, ["25-34"]), ageTotal) },
+    { label: "35-44", value: pct(sum(ageCounts, ["35-44"]), ageTotal) },
+    { label: "45-54", value: pct(sum(ageCounts, ["45-54"]), ageTotal) },
+    { label: "55+", value: pct(sum(ageCounts, ["55-64", "65+"]), ageTotal) },
   ],
-  location: [
-    { label: "US", value: 37.9 },
-    { label: "Australia", value: 33.4 },
-    { label: "UK", value: 11 },
-    { label: "Canada", value: 4.5 },
-    { label: "NZ", value: 2.5 },
-  ],
+  // Top 5 countries, as a share of total followers (matches Instagram Insights).
+  location: Object.entries(countryCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([code, n]) => ({ label: regionName(code), value: pct(n, followerCount) })),
 };
 
 // Two-segment donut: a base ring plus a single arc drawn on top. The arc has
