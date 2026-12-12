@@ -2,7 +2,7 @@
 
 import Reveal from "./Reveal";
 import StatCounter from "./StatCounter";
-import { followers } from "../followers";
+import { followers, growth30d } from "../followers";
 
 // Drops a trailing ".0" so 12000 shows as "12k" and 10300 as "10.3k"
 const kFormat = (n: number) => `${parseFloat((n / 1000).toFixed(1))}k`;
@@ -14,24 +14,33 @@ const pctFormat2dp = (n: number) => `${(n / 100).toFixed(2)}%`;
 
 // Followers come from public/instagram-stats.json (see app/followers.ts),
 // refreshed automatically by a scheduled task via the Instagram API.
-// All other figures manually maintained. Update from Instagram Insights.
-// Average 30-day views kept at a round 1M (usually over a million).
-// Views multiple = 1,000,000 / 12,344 = ~81×
+// Growth = (follows - unfollows) over the past 30 days, as a share of the
+// follower count 30 days ago. Also from the API via that JSON file.
+// Average 30-day views kept at a round 1M (usually over a million), manually.
+// Views multiple = 30-day views / followers, worked out live below.
+// Engagement rate is still manually maintained. Update from Instagram Insights.
 // Engagement rate = avg interactions per post / followers, last 30 days
 //   = (12,000 post + 8,200 reel interactions) / 17 posts = ~1,188 / 12,344 = ~9.63%
 //   Interactions = likes, comments, shares, saves and reposts. Stories excluded.
+const avgViews = 1000000;
+const viewsMultiple = Math.round(avgViews / followers);
+const growthSub =
+  growth30d == null
+    ? ""
+    : `${growth30d >= 0 ? "↑ +" : "↓ −"}${Math.abs(growth30d).toFixed(1)}% past 30 days`;
+
 const stats = [
   {
     label: "Followers",
     value: followers,
     format: kFormat,
-    sub: "↑ +28.0% this month",
+    sub: growthSub,
   },
   {
     label: "Average 30-day views",
-    value: 1000000,
+    value: avgViews,
     format: millionFormat,
-    sub: "81× following size",
+    sub: `${viewsMultiple}× following size`,
   },
   {
     label: "30-day interactions",
