@@ -114,16 +114,21 @@ export default function Hero() {
       </div>
 
       {/* Brand logos, scrolling. The negative delay starts the loop with the
-          first logo (Cobra Puma Golf) just inside the left fade. */}
+          first logo (Cobra Puma Golf) just inside the left fade. When the
+          device asks for reduced motion (iPhone: Settings > Accessibility >
+          Motion > Reduce Motion) the row stops scrolling, so it switches to
+          a static, wrapped list that still shows every logo. */}
       <div
-        className="relative border-t border-warm-grey/60 py-6 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]"
+        className="relative border-t border-warm-grey/60 py-6 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)] [-webkit-mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)] motion-reduce:[mask-image:none] motion-reduce:[-webkit-mask-image:none]"
         aria-label="Brands I've created for"
       >
-        <div className="flex w-max animate-[logo-marquee_40s_linear_infinite] [animation-delay:-37s] motion-reduce:animate-none">
+        <div className="flex w-max animate-[logo-marquee_40s_linear_infinite] [animation-delay:-37s] motion-reduce:animate-none motion-reduce:w-full">
           {[0, 1].map((copy) => (
             <ul
               key={copy}
-              className="flex items-center gap-14 pr-14"
+              className={`flex items-center gap-14 pr-14 motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-x-10 motion-reduce:gap-y-1 motion-reduce:w-full motion-reduce:px-6 ${
+                copy === 1 ? "motion-reduce:hidden" : ""
+              }`}
               aria-hidden={copy === 1}
             >
               {brands.map((b) => (
