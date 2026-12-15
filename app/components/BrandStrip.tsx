@@ -14,11 +14,27 @@ const brands: { name: string; logo?: string; size?: string }[] = [
   { name: "Soneven", logo: "/logos/soneven.png" },
   { name: "Benchmark Golf" },
   { name: "Trust Golf" },
-  { name: "Gray + Haast" },
-  { name: "Peter Dore" },
-  { name: "Fairway Angel" },
+  {
+    name: "Gray + Haast",
+    logo: "/logos/gray-haast.png",
+    size: "h-4 md:h-[18px] max-w-[160px]",
+  },
+  {
+    name: "Peter Dore",
+    logo: "/logos/peter-dore.png",
+    size: "h-12 md:h-14 max-w-[80px]",
+  },
+  {
+    name: "Fairway Angel",
+    logo: "/logos/fairway-angel.png",
+    size: "h-6 md:h-7 max-w-[170px]",
+  },
   { name: "Take a Drop Apparel" },
-  { name: "Alskar Golf" },
+  {
+    name: "Alskar Golf",
+    logo: "/logos/alskar-golf.png",
+    size: "h-4 md:h-5 max-w-[140px]",
+  },
 ];
 
 export default function BrandStrip() {
@@ -32,7 +48,7 @@ export default function BrandStrip() {
         <ul className="flex flex-wrap justify-center items-center gap-x-10 gap-y-3">
           {brands.map((b) =>
             b.logo ? (
-              <li key={b.name} className="flex items-center h-10">
+              <li key={b.name} className="flex items-center h-14">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={b.logo}
@@ -43,7 +59,7 @@ export default function BrandStrip() {
             ) : (
               <li
                 key={b.name}
-                className="flex items-center h-10 font-display text-lg md:text-xl text-forest/85 whitespace-nowrap"
+                className="flex items-center h-14 font-display text-lg md:text-xl text-forest/85 whitespace-nowrap"
               >
                 {b.name}
               </li>
