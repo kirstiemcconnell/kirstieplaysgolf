@@ -14,6 +14,10 @@ export const followers: number = stats.followers;
 // 12532 -> "12.5k" (drops a trailing ".0", so 12000 -> "12k")
 export const followersK = `${parseFloat((followers / 1000).toFixed(1))}k`;
 
+// Engagement rate (%), kept by hand from Instagram Insights:
+// avg interactions per post / followers over the last 30 days.
+export const engagementRate = 9.63;
+
 // Follower growth over the past 30 days, from Instagram's follows and
 // unfollows. Null when the numbers aren't in the JSON yet.
 export const growth30d: number | null = (() => {

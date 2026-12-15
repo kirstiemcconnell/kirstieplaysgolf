@@ -1,38 +1,17 @@
 import { brands } from "../brands";
-import { followersK } from "../followers";
-import audience from "../../public/instagram-audience.json";
+import { followersK, engagementRate } from "../followers";
 
 /* Hero: cream background to match the rest of the site. Copy, headline
    stats and CTAs on the left; a large photo of Kirstie in an arch on the
    right, with a small phone that loops a scroll through her brand videos
-   (public/hero/phone-reel.mp4, cut from the videos in /public/ugc). The
+   (public/hero/phone-reel.mp4, cut from the videos in /public/ugc;
+   Shot Scope is left out on purpose). The
    logos of every brand she's worked with run along the bottom. */
-
-// Top two audience countries as a share of the country breakdown, from
-// public/instagram-audience.json (refreshed from Instagram Insights).
-const countryNames: Record<string, string> = {
-  US: "US",
-  AU: "Australia",
-  GB: "UK",
-  CA: "Canada",
-  NZ: "NZ",
-};
-const countries = Object.entries(
-  (audience as { country: Record<string, number> }).country,
-);
-const countryTotal = countries.reduce((sum, [, n]) => sum + n, 0);
-const topCountries = countries
-  .sort((a, b) => b[1] - a[1])
-  .slice(0, 2)
-  .map(([code, n]) => ({
-    name: countryNames[code] ?? code,
-    pct: Math.round((n / countryTotal) * 100),
-  }));
 
 const headlineStats = [
   { value: "1M", label: "views a month" },
   { value: followersK, label: "followers" },
-  { value: String(brands.length), label: "brands so far" },
+  { value: `${engagementRate.toFixed(1)}%`, label: "engagement rate" },
 ];
 
 function Logo({ b }: { b: (typeof brands)[number] }) {
@@ -94,7 +73,7 @@ export default function Hero() {
           </dl>
         </div>
 
-        {/* Photo, phone and audience card */}
+        {/* Photo, phone and location card */}
         <div className="relative mx-auto w-full max-w-[420px] md:max-w-none h-[440px] sm:h-[520px] md:h-[600px]">
           <div className="absolute right-0 top-0 w-[78%] h-[92%] rounded-t-full rounded-b-[1.75rem] overflow-hidden bg-sage/40">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -122,11 +101,13 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Audience card */}
+          {/* Location card */}
           <div className="absolute right-3 bottom-0 md:right-6 rounded-2xl bg-white shadow-lg px-4 py-3">
-            <p className="text-[11px] text-muted">Where my audience is</p>
+            <p className="text-[11px] text-muted">
+              <span aria-hidden="true">📍</span> Based in Australia
+            </p>
             <p className="text-sm font-semibold text-forest">
-              {topCountries.map((c) => `${c.pct}% ${c.name}`).join(" · ")}
+              Reaching a global audience
             </p>
           </div>
         </div>

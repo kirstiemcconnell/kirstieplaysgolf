@@ -2,7 +2,7 @@
 
 import Reveal from "./Reveal";
 import StatCounter from "./StatCounter";
-import { followers, growth30d } from "../followers";
+import { followers, growth30d, engagementRate } from "../followers";
 
 // Drops a trailing ".0" so 12000 shows as "12k" and 10300 as "10.3k"
 const kFormat = (n: number) => `${parseFloat((n / 1000).toFixed(1))}k`;
@@ -50,7 +50,7 @@ const stats = [
   },
   {
     label: "Engagement rate",
-    value: 963,
+    value: Math.round(engagementRate * 100),
     format: pctFormat2dp,
     sub: "Avg. interactions per post ÷ followers",
   },
@@ -60,7 +60,10 @@ export default function Stats() {
   return (
     <section id="stats" className="py-20 md:py-28 px-6 bg-white">
       <div className="max-w-6xl mx-auto">
-        <Reveal stagger className="grid grid-cols-2 md:grid-cols-4 gap-y-12 gap-x-6 text-center md:divide-x md:divide-warm-grey/60">
+        <Reveal
+          stagger
+          className="grid grid-cols-2 md:grid-cols-4 gap-y-12 gap-x-6 text-center md:divide-x md:divide-warm-grey/60"
+        >
           {stats.map((stat) => (
             <div key={stat.label} className="px-2">
               <div className="font-display text-3xl md:text-4xl">

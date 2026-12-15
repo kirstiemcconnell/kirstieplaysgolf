@@ -112,7 +112,7 @@ function Card({ item }: { item: Example }) {
 
 export default function UGCAds() {
   return (
-    <section id="ugc" className="py-24 md:py-32 px-6 bg-cream">
+    <section id="ugc" className="py-24 md:py-32 px-6 bg-white">
       <div className="max-w-5xl mx-auto">
         <Reveal className="mb-12 md:mb-14 max-w-2xl">
           <p className="overline mb-4">My work</p>
