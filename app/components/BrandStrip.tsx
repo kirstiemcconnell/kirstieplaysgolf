@@ -12,8 +12,16 @@ const brands: { name: string; logo?: string; size?: string }[] = [
   },
   { name: "Puma Golf", logo: "/logos/cobra-puma-golf.png" },
   { name: "Soneven", logo: "/logos/soneven.png" },
-  { name: "Benchmark Golf" },
-  { name: "Trust Golf" },
+  {
+    name: "Benchmark Golf",
+    logo: "/logos/benchmark-golf.png",
+    size: "h-5 md:h-6 max-w-[180px]",
+  },
+  {
+    name: "Trust Golf",
+    logo: "/logos/trust-golf.png",
+    size: "h-9 md:h-10 max-w-[110px]",
+  },
   {
     name: "Gray + Haast",
     logo: "/logos/gray-haast.png",
@@ -29,7 +37,11 @@ const brands: { name: string; logo?: string; size?: string }[] = [
     logo: "/logos/fairway-angel.png",
     size: "h-6 md:h-7 max-w-[170px]",
   },
-  { name: "Take a Drop Apparel" },
+  {
+    name: "Take a Drop Apparel",
+    logo: "/logos/take-a-drop.png",
+    size: "h-12 md:h-14 max-w-[80px]",
+  },
   {
     name: "Alskar Golf",
     logo: "/logos/alskar-golf.png",
