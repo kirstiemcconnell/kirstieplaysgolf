@@ -113,12 +113,13 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Brand logos, scrolling */}
+      {/* Brand logos, scrolling. The negative delay starts the loop with the
+          first logo (Cobra Puma Golf) just inside the left fade. */}
       <div
         className="relative border-t border-warm-grey/60 py-6 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]"
         aria-label="Brands I've created for"
       >
-        <div className="flex w-max animate-[logo-marquee_40s_linear_infinite] motion-reduce:animate-none">
+        <div className="flex w-max animate-[logo-marquee_40s_linear_infinite] [animation-delay:-37s] motion-reduce:animate-none">
           {[0, 1].map((copy) => (
             <ul
               key={copy}

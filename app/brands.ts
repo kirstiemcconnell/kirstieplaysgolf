@@ -4,11 +4,16 @@
 // size overrides the default logo height, for very wide or very tall marks.
 export const brands: { name: string; logo?: string; size?: string }[] = [
   {
+    // Biggest brand so far: wide version of the logo, shown larger and first.
+    name: "Cobra Puma Golf",
+    logo: "/logos/cobra-puma-golf-wide.png",
+    size: "h-9 md:h-11 max-w-[360px]",
+  },
+  {
     name: "Shot Scope",
     logo: "/logos/shot-scope.png",
     size: "h-[14px] md:h-4 max-w-[180px]",
   },
-  { name: "Puma Golf", logo: "/logos/cobra-puma-golf.png" },
   { name: "Soneven", logo: "/logos/soneven.png" },
   {
     name: "Benchmark Golf",
