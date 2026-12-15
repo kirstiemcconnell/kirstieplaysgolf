@@ -47,6 +47,11 @@ const brands: { name: string; logo?: string; size?: string }[] = [
     logo: "/logos/alskar-golf.png",
     size: "h-4 md:h-5 max-w-[140px]",
   },
+  {
+    name: "X Control",
+    logo: "/logos/x-control.png",
+    size: "h-6 md:h-7 max-w-[120px]",
+  },
 ];
 
 export default function BrandStrip() {
