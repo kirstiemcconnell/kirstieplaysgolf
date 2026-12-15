@@ -31,14 +31,14 @@ function Logo({ b }: { b: (typeof brands)[number] }) {
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-cream min-h-svh flex flex-col pt-24 md:pt-28">
-      <div className="max-w-6xl w-full mx-auto px-6 md:px-10 flex-1 grid md:grid-cols-[1fr_minmax(0,500px)] gap-12 md:gap-14 items-center pb-10">
+    <section className="relative overflow-hidden bg-cream min-h-svh flex flex-col pt-24">
+      <div className="max-w-7xl w-full mx-auto px-6 md:px-10 flex-1 grid md:grid-cols-[1fr_minmax(0,540px)] gap-12 md:gap-16 items-center pb-10">
         {/* Copy */}
         <div className="flex flex-col gap-6">
           <p className="overline !text-[12px] tracking-[0.14em]">
             Women&apos;s golf &amp; lifestyle creator · Gold Coast
           </p>
-          <h1 className="font-display text-[2.4rem] leading-[1.05] md:text-[3.6rem] lg:text-[4rem] text-balance">
+          <h1 className="font-display text-[2.4rem] leading-[1.05] md:text-[3.6rem] lg:text-[clamp(3.4rem,7.4svh,4.25rem)] text-balance">
             Golf content from a beginner, for the golfers who are next.
           </h1>
           <p className="text-base md:text-lg leading-relaxed text-forest/75 max-w-xl">
@@ -74,7 +74,7 @@ export default function Hero() {
         </div>
 
         {/* Photo, phone and location card */}
-        <div className="relative mx-auto w-full max-w-[420px] md:max-w-none h-[440px] sm:h-[520px] md:h-[600px]">
+        <div className="relative mx-auto w-full max-w-[420px] md:max-w-none h-[440px] sm:h-[520px] md:h-[min(600px,62svh)] lg:h-[min(640px,66svh)]">
           <div className="absolute right-0 top-0 w-[78%] h-[92%] rounded-t-full rounded-b-[1.75rem] overflow-hidden bg-sage/40">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
