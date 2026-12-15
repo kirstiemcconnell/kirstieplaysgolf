@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 const links = [
   { href: "#about", label: "About" },
   // { href: "#work", label: "My Content" }, // hidden with FeaturedContent
-  { href: "#ugc", label: "UGC" },
+  { href: "#ugc", label: "Work" },
   { href: "#brands", label: "Partnerships" },
   { href: "#audience", label: "Audience" },
 ];
