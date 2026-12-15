@@ -99,6 +99,7 @@ function Card({ item }: { item: Example }) {
       <PhoneSlot
         video={item.video}
         cover={item.cover}
+        aspect="aspect-[9/16]"
         className="w-full max-w-[220px]"
       />
       <figcaption className="text-center">

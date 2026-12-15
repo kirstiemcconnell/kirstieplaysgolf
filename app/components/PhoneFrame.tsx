@@ -6,9 +6,13 @@ import type { ReactNode } from "react";
 export default function PhoneFrame({
   children,
   className = "",
+  aspect = "aspect-[9/19.5]",
 }: {
   children?: ReactNode;
   className?: string;
+  // Tailwind aspect class for the screen. Use "aspect-[9/16]" for
+  // standard vertical video so nothing gets cropped.
+  aspect?: string;
 }) {
   return (
     <div className={`relative ${className}`}>
@@ -17,7 +21,7 @@ export default function PhoneFrame({
         {/* Black bezel */}
         <div className="rounded-[1.5rem] p-[4px] bg-black">
           {/* Screen */}
-          <div className="relative w-full aspect-[9/19.5] rounded-[1.2rem] overflow-hidden bg-forest">
+          <div className={`relative w-full ${aspect} rounded-[1.2rem] overflow-hidden bg-forest`}>
             {children}
             {/* Dynamic Island */}
             <div className="absolute top-[5px] left-1/2 -translate-x-1/2 w-[34%] h-[8px] rounded-full bg-black z-20" />

@@ -10,18 +10,20 @@ export default function PhoneSlot({
   cover,
   className = "",
   autoplay = false,
+  aspect,
 }: {
   video?: string;
   cover?: string;
   className?: string;
   autoplay?: boolean;
+  aspect?: string;
 }) {
   const [playing, setPlaying] = useState(false);
 
   // Autoplay mode: loop silently, no cover/controls/tap.
   if (autoplay && video) {
     return (
-      <PhoneFrame className={className}>
+      <PhoneFrame className={className} aspect={aspect}>
         <video
           src={video}
           className="absolute inset-0 w-full h-full object-cover bg-black"
@@ -36,7 +38,7 @@ export default function PhoneSlot({
   }
 
   return (
-    <PhoneFrame className={className}>
+    <PhoneFrame className={className} aspect={aspect}>
       {playing && video ? (
         <>
           <video
