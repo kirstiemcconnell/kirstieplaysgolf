@@ -92,3 +92,13 @@ body {
   /* Cancel Tailwind's same-named `overline` utility (text-decoration: overline) */
   text-decoration: none;
 }
+
+/* Hero brand logos: two identical rows slide left by one row's width */
+@keyframes logo-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

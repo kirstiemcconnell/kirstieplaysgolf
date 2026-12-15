@@ -1,76 +1,156 @@
-/* Hero: Pearpop-style dark green canvas with a looping background video
-   of animated content cards on the right. Wordmark, tagline and CTA sit on
-   the left. The section background matches the video's green (#092d03) so the
-   text zone blends seamlessly with the footage. */
+import { brands } from "../brands";
+import { followersK } from "../followers";
+import audience from "../../public/instagram-audience.json";
 
-// Matches the solid green baked into hero.mp4 so the left edge is seamless.
-const VIDEO_GREEN = "#092d03";
+/* Hero: cream background to match the rest of the site. Copy, headline
+   stats and CTAs on the left; a large photo of Kirstie in an arch on the
+   right, with a small phone that loops a scroll through her brand videos
+   (public/hero/phone-reel.mp4, cut from the videos in /public/ugc). The
+   logos of every brand she's worked with run along the bottom. */
+
+// Top two audience countries as a share of the country breakdown, from
+// public/instagram-audience.json (refreshed from Instagram Insights).
+const countryNames: Record<string, string> = {
+  US: "US",
+  AU: "Australia",
+  GB: "UK",
+  CA: "Canada",
+  NZ: "NZ",
+};
+const countries = Object.entries(
+  (audience as { country: Record<string, number> }).country,
+);
+const countryTotal = countries.reduce((sum, [, n]) => sum + n, 0);
+const topCountries = countries
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 2)
+  .map(([code, n]) => ({
+    name: countryNames[code] ?? code,
+    pct: Math.round((n / countryTotal) * 100),
+  }));
+
+const headlineStats = [
+  { value: "1M", label: "views a month" },
+  { value: followersK, label: "followers" },
+  { value: String(brands.length), label: "brands so far" },
+];
+
+function Logo({ b }: { b: (typeof brands)[number] }) {
+  return b.logo ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={b.logo}
+      alt={b.name}
+      className={`${b.size ?? "h-7 md:h-8 max-w-[140px]"} w-auto object-contain [filter:brightness(0)] opacity-60 shrink-0`}
+    />
+  ) : (
+    <span className="font-display text-lg text-forest/60 whitespace-nowrap shrink-0">
+      {b.name}
+    </span>
+  );
+}
 
 export default function Hero() {
   return (
-    <section
-      className="relative overflow-hidden min-h-svh flex flex-col"
-      style={{ backgroundColor: VIDEO_GREEN }}
-    >
-      {/* Looping background video, cards animate on the right */}
-      <video
-        className="absolute inset-0 w-full h-full object-cover object-right"
-        autoPlay
-        muted
-        loop
-        playsInline
-        poster="/hero-poster.jpg"
-        aria-hidden="true"
-      >
-        <source src="/hero.mp4" type="video/mp4" />
-      </video>
-
-      {/* Left gradient so the copy always reads over the video green.
-          Mobile needs a heavier cover (cards fill more of a narrow frame);
-          desktop uses a lighter blend so more cards stay visible. */}
-      <div
-        className="absolute inset-0 md:hidden"
-        style={{
-          background: `linear-gradient(90deg, rgba(9,45,3,0.92) 0%, rgba(9,45,3,0.82) 55%, rgba(9,45,3,0.45) 80%, rgba(9,45,3,0) 100%)`,
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-6 md:px-10 pt-28 md:pt-24 pb-8 md:pb-0 flex-1 flex items-center">
-        {/* Wordmark + tagline */}
-        <div className="text-white max-w-[17rem] sm:max-w-sm md:max-w-xl">
-          <h1 className="font-display whitespace-nowrap text-[clamp(1.6rem,4.2vw,3.6rem)] leading-tight">
-            @kirstieplaysgolf
+    <section className="relative overflow-hidden bg-cream min-h-svh flex flex-col pt-24 md:pt-28">
+      <div className="max-w-6xl w-full mx-auto px-6 md:px-10 flex-1 grid md:grid-cols-[1fr_minmax(0,500px)] gap-12 md:gap-14 items-center pb-10">
+        {/* Copy */}
+        <div className="flex flex-col gap-6">
+          <p className="overline !text-[12px] tracking-[0.14em]">
+            Women&apos;s golf &amp; lifestyle creator · Gold Coast
+          </p>
+          <h1 className="font-display text-[2.4rem] leading-[1.05] md:text-[3.6rem] lg:text-[4rem] text-balance">
+            Golf content from a beginner, for the golfers who are next.
           </h1>
-          <p className="!text-sage mt-6 md:mt-5 font-medium uppercase tracking-[0.07em] text-sm md:text-lg">
-            Women&apos;s Golf &amp; Lifestyle Creator
+          <p className="text-base md:text-lg leading-relaxed text-forest/75 max-w-xl">
+            I&apos;m Kirstie. I turned my first year of golf into a million
+            views a month, and I make videos for brands that want to reach the
+            people joining the game.
           </p>
-          <p className="mt-6 md:mt-4 text-white/70 text-base md:text-lg max-w-md">
-            Turning a beginner&apos;s journey into 1M monthly views, and a
-            community that&apos;s growing with it.
-          </p>
-          <a
-            href="#contact"
-            className="inline-block mt-12 md:mt-10 px-7 py-3 rounded-full bg-blush text-forest font-semibold text-sm hover:opacity-90 transition-opacity"
-          >
-            Work with me
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="#contact"
+              className="px-7 py-3.5 rounded-full bg-blush text-forest font-semibold text-sm hover:opacity-90 transition-opacity"
+            >
+              Work with me
+            </a>
+            <a
+              href="#ugc"
+              className="px-5 py-3.5 text-forest font-semibold text-sm underline underline-offset-4 hover:opacity-70"
+            >
+              See my work
+            </a>
+          </div>
+          <dl className="flex flex-wrap gap-x-10 gap-y-4 pt-6 border-t border-warm-grey/70">
+            {headlineStats.map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="font-display text-2xl md:text-3xl">{s.value}</dd>
+                <p className="text-xs md:text-sm text-muted mt-0.5">
+                  {s.label}
+                </p>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        {/* Photo, phone and audience card */}
+        <div className="relative mx-auto w-full max-w-[420px] md:max-w-none h-[440px] sm:h-[520px] md:h-[600px]">
+          <div className="absolute right-0 top-0 w-[78%] h-[92%] rounded-t-full rounded-b-[1.75rem] overflow-hidden bg-sage/40">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/about-slider/1.jpg"
+              alt="Kirstie on the golf course"
+              className="w-full h-full object-cover"
+            />
+          </div>
+
+          {/* Phone looping a scroll through her brand videos */}
+          <div className="absolute left-0 bottom-0 w-[34%] max-w-[170px] rounded-[1.6rem] p-[5px] bg-black shadow-2xl">
+            <div className="relative aspect-[9/16] rounded-[1.25rem] overflow-hidden bg-forest">
+              <video
+                className="absolute inset-0 w-full h-full object-cover"
+                src="/hero/phone-reel.mp4"
+                poster="/hero/phone-reel.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                aria-label="A scroll through Kirstie's brand videos"
+              />
+              <div className="absolute top-[5px] left-1/2 -translate-x-1/2 w-[34%] h-[7px] rounded-full bg-black z-10" />
+            </div>
+          </div>
+
+          {/* Audience card */}
+          <div className="absolute right-3 bottom-0 md:right-6 rounded-2xl bg-white shadow-lg px-4 py-3">
+            <p className="text-[11px] text-muted">Where my audience is</p>
+            <p className="text-sm font-semibold text-forest">
+              {topCountries.map((c) => `${c.pct}% ${c.name}`).join(" · ")}
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* Profile strip below hero, keeps the personal touch */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-6 md:px-10 pb-10 flex items-center gap-5">
-        <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-[3px] border-white/80 overflow-hidden shrink-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/profile2.jpg"
-            alt="Kirstie on the golf course"
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div>
-          <p className="text-white font-medium">Kirstie</p>
-          <p className="text-white/60 text-sm">Gold Coast, Australia · she/her</p>
+      {/* Brand logos, scrolling */}
+      <div
+        className="relative border-t border-warm-grey/60 py-6 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]"
+        aria-label="Brands I've created for"
+      >
+        <div className="flex w-max animate-[logo-marquee_40s_linear_infinite] motion-reduce:animate-none">
+          {[0, 1].map((copy) => (
+            <ul
+              key={copy}
+              className="flex items-center gap-14 pr-14"
+              aria-hidden={copy === 1}
+            >
+              {brands.map((b) => (
+                <li key={b.name} className="flex items-center h-14">
+                  <Logo b={b} />
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
       </div>
     </section>

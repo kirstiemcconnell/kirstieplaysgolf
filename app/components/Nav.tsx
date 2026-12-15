@@ -31,9 +31,7 @@ export default function Nav() {
       <nav className="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 py-4">
         <a
           href="#"
-          className={`font-display text-base sm:text-lg md:text-xl transition-colors truncate mr-3 ${
-            scrolled ? "text-forest" : "text-white"
-          }`}
+          className={`font-display text-base sm:text-lg md:text-xl transition-colors truncate mr-3 ${"text-forest"}`}
         >
           @kirstieplaysgolf
         </a>
@@ -42,9 +40,7 @@ export default function Nav() {
             <a
               key={link.href}
               href={link.href}
-              className={`text-sm transition-colors hover:opacity-70 ${
-                scrolled ? "text-forest" : "text-white"
-              }`}
+              className={`text-sm transition-colors hover:opacity-70 ${"text-forest"}`}
             >
               {link.label}
             </a>
