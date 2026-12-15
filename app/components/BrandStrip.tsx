@@ -3,8 +3,13 @@ import Reveal from "./Reveal";
 // Every brand Kirstie has made content for. Logos live in /public/logos and
 // are shown as one-colour silhouettes so the row looks consistent. A brand
 // without a logo file yet falls back to its name in the display font.
-const brands: { name: string; logo?: string }[] = [
-  { name: "Shot Scope" },
+// size overrides the default logo height, for very wide or very tall marks.
+const brands: { name: string; logo?: string; size?: string }[] = [
+  {
+    name: "Shot Scope",
+    logo: "/logos/shot-scope.png",
+    size: "h-[14px] md:h-4 max-w-[180px]",
+  },
   { name: "Puma Golf", logo: "/logos/cobra-puma-golf.png" },
   { name: "Soneven", logo: "/logos/soneven.png" },
   { name: "Benchmark Golf" },
@@ -32,7 +37,7 @@ export default function BrandStrip() {
                 <img
                   src={b.logo}
                   alt={b.name}
-                  className="h-7 md:h-8 w-auto max-w-[140px] object-contain [filter:brightness(0)] opacity-75"
+                  className={`${b.size ?? "h-7 md:h-8 max-w-[140px]"} w-auto object-contain [filter:brightness(0)] opacity-75`}
                 />
               </li>
             ) : (
